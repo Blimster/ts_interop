@@ -21,7 +21,9 @@ class PackageDependency implements Dependency {
   final Set<String> _relativeImportNames = {};
 
   PackageDependency(this.package) {
-    _cacheNodes(package);
+    for (final sourceFile in package.sourceFiles.value) {
+      _cacheNodes(sourceFile);
+    }
   }
 
   bool containsType(String? typeName) => _nodeCache.containsKey(typeName);

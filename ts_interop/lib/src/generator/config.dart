@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:package_config/package_config.dart';
-import 'package:path/path.dart';
 import 'package:yaml/yaml.dart';
 
 import '../dependency/dependency.dart';
@@ -45,13 +44,13 @@ Future<GeneratorConfig> fromYaml(String configFile, String inputFile, String out
   return GeneratorConfig(
     inputFile: inputFile,
     outputDir: outputDir,
-    dependencies: Dependencies(dependencies: await _parseDependencies(yaml)),
+    dependencies: Dependencies(dependencies: await _parseDependencies(yaml, outputDir)),
     sanitizerPhases: _parseSanitizerPhases(yaml),
     dartConfig: _parseDartConfig(yaml),
   );
 }
 
-Future<List<Dependency>> _parseDependencies(dynamic yaml) async {
+Future<List<Dependency>> _parseDependencies(dynamic yaml, String outputDir) async {
   final result = <Dependency>[];
 
   if (yaml case {'dependencies': List dependencies}) {
@@ -63,7 +62,7 @@ Future<List<Dependency>> _parseDependencies(dynamic yaml) async {
       } else if (dep case {'static': {'package': String package, 'types': List types}}) {
         result.add(StaticDependency(package, Set<String>.from(types.whereType<String>())));
       } else if (dep case {'package': {'name': String name}}) {
-        result.add(await _createPackageDependency(name));
+        result.add(await _createPackageDependency(name, outputDir));
       } else {
         throw ArgumentError('Unknown dependency format: $dep');
       }
@@ -73,39 +72,29 @@ Future<List<Dependency>> _parseDependencies(dynamic yaml) async {
   return result;
 }
 
-Future<Dependency> _createPackageDependency(String packageName) async {
-  Directory currentDir = Directory.current;
-
-  final entries = currentDir.listSync();
-  for (final entry in entries) {
-    if (entry is Directory && entry.path.endsWith('.dart_tool')) {
-      final packageConfig = await loadPackageConfig(File(join(entry.path, 'package_config.json')));
-      for (final package in packageConfig.packages) {
-        if (package.name == packageName) {
-          final packageRoot = Directory(package.root.toFilePath());
-          final metaFile = _searchFile(packageRoot.parent, 'meta.json')!;
-          return PackageDependency(TsPackage.fromJson(jsonDecode(metaFile.readAsStringSync())));
-        }
-      }
+Future<Dependency> _createPackageDependency(String packageName, String outputDir) async {
+  var directory = Directory(outputDir).absolute;
+  while (!await directory.exists()) {
+    final parent = directory.parent;
+    if (parent.path == directory.path) {
+      throw StateError('Could not find an existing ancestor of output directory: $outputDir');
     }
+    directory = parent;
   }
 
-  throw ArgumentError('Could not find meta file for package: $packageName');
-}
-
-File? _searchFile(Directory dir, String fileName) {
-  final entries = dir.listSync();
-  for (final entry in entries) {
-    if (entry is File && entry.path.endsWith(fileName)) {
-      return entry;
-    } else if (entry is Directory) {
-      final result = _searchFile(entry, fileName);
-      if (result != null) {
-        return result;
-      }
-    }
+  final config = await findPackageConfigAndFile(directory);
+  if (config == null) {
+    throw StateError('Could not find a package configuration for output directory: $outputDir');
   }
-  return null;
+  final package = config.config[packageName];
+  if (package == null) {
+    throw StateError('Package $packageName not found in ${config.file.path}');
+  }
+  final metaFile = File.fromUri(package.packageUriRoot.resolve('meta.json'));
+  if (!await metaFile.exists()) {
+    throw StateError('Could not find meta.json for package $packageName at ${metaFile.path}');
+  }
+  return PackageDependency(TsPackage.fromJson(jsonDecode(await metaFile.readAsString())));
 }
 
 List<SanitizerPhase> _parseSanitizerPhases(dynamic yaml) {

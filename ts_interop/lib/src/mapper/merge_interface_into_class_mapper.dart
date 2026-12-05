@@ -1,10 +1,11 @@
 import '../model/ts_node.dart';
 import '../transpiler/type_evaluator.dart';
 import '../util/ts_node_search.dart';
+import 'interface_mappers.dart';
 
 TsNode mergeInterfaceIntoClassMapper(TsNode node, TypeEvaluator typeEvaluator) {
   if (node case TsClassDeclaration(name: SingleNode(value: TsNode(nodeName: final className?)))) {
-    final interfaces = node.root.searchDown<TsInterfaceDeclaration>(hasName(className));
+    final interfaces = samePackageInterfaces(node, className);
     if (interfaces.isNotEmpty) {
       final members = List.of(node.members.value);
       for (final interfaze in interfaces) {
@@ -30,7 +31,10 @@ TsNode mergeInterfaceIntoClassMapper(TsNode node, TypeEvaluator typeEvaluator) {
 
 TsNode deleteInterfaceAfterMergeIntoClassMapper(TsNode node, TypeEvaluator typeEvaluator) {
   if (node case TsInterfaceDeclaration(name: SingleNode(value: TsNode(nodeName: final interfaceName?)))) {
-    final classes = node.root.searchDown<TsClassDeclaration>(hasName(interfaceName));
+    final package = containingPackage(node);
+    final classes = node.root
+        .searchDown<TsClassDeclaration>(hasName(interfaceName))
+        .where((c) => identical(containingPackage(c), package));
     if (classes.isNotEmpty) {
       return Ts$Removed(node);
     }

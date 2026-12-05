@@ -2,9 +2,28 @@ import '../model/ts_node.dart';
 import '../transpiler/type_evaluator.dart';
 import '../util/ts_node_search.dart';
 
+TsPackage? containingPackage(TsNode node) {
+  var current = node.parent;
+  while (current != null) {
+    if (current is TsPackage) {
+      return current;
+    }
+    current = current.parent;
+  }
+  return null;
+}
+
+List<TsInterfaceDeclaration> samePackageInterfaces(TsNode node, String name) {
+  final package = containingPackage(node);
+  return node.root
+      .searchDown<TsInterfaceDeclaration>(hasName(name))
+      .where((interface) => identical(containingPackage(interface), package))
+      .toList();
+}
+
 TsNode mergeDuplicateInterfacesMapper(TsNode node, TypeEvaluator typeEvaluator) {
   if (node case TsInterfaceDeclaration(name: SingleNode(value: TsIdentifier(text: String? interfaceName)))) {
-    final interfaces = node.root.searchDown<TsInterfaceDeclaration>(hasName(interfaceName));
+    final interfaces = samePackageInterfaces(node, interfaceName);
     if (interfaces.length >= 2) {
       interfaces.sort((a, b) => a.id - b.id);
       if (node.id == interfaces.first.id) {
@@ -19,7 +38,7 @@ TsNode mergeDuplicateInterfacesMapper(TsNode node, TypeEvaluator typeEvaluator) 
 
 TsNode removeDuplicateInterfacesMapper(TsNode node, TypeEvaluator typeEvaluator) {
   if (node case TsInterfaceDeclaration(nodeName: final interfaceName?)) {
-    final interfaces = node.root.searchDown<TsInterfaceDeclaration>(hasName(interfaceName));
+    final interfaces = samePackageInterfaces(node, interfaceName);
     if (interfaces.length >= 2) {
       interfaces.sort((a, b) => a.id - b.id);
       if (node.id != interfaces.first.id) {
