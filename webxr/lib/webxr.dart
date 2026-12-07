@@ -586,14 +586,9 @@ extension type XRPose._(_i1.JSObject _) implements _i1.JSObject {
 
 /// Class [XRFrame]
 extension type XRFrame._(_i1.JSObject _) implements _i1.JSObject {
-  /// Property [trackedAnchors]
-  ///
-  /// trackedAnchors?: XRAnchorSet | undefined
-  external XRAnchorSet? trackedAnchors;
-
   /// Property [createAnchor]
   ///
-  /// createAnchor?: (pose: XRRigidTransform, space: XRSpace) => Promise | undefined
+  /// createAnchor?: (pose: XRRigidTransform, space: XRSpace) => Promise
   external _i1.JSFunction? createAnchor;
 
   /// Property [getJointPose]
@@ -632,6 +627,11 @@ extension type XRFrame._(_i1.JSObject _) implements _i1.JSObject {
   /// Returns:
   /// - XRViewerPose | undefined
   external XRViewerPose? getViewerPose(XRReferenceSpace referenceSpace);
+
+  /// Property [trackedAnchors]
+  ///
+  /// readonly trackedAnchors?: XRAnchorSet
+  external XRAnchorSet? get trackedAnchors;
 
   /// Method [getHitTestResults]
   ///
@@ -890,6 +890,16 @@ extension type XRSession._(_i1.JSObject _) implements _i1.JSObject {
   /// onframeratechange: XRSessionEventHandler
   external XRSessionEventHandler onframeratechange;
 
+  /// Property [restorePersistentAnchor]
+  ///
+  /// restorePersistentAnchor?: (uuid: string) => Promise
+  external _i1.JSFunction? restorePersistentAnchor;
+
+  /// Property [deletePersistentAnchor]
+  ///
+  /// deletePersistentAnchor?: (uuid: string) => Promise
+  external _i1.JSFunction? deletePersistentAnchor;
+
   /// Property [requestHitTestSource]
   ///
   /// requestHitTestSource?: (options: XRHitTestOptionsInit) => Promise | undefined
@@ -1072,6 +1082,11 @@ extension type XRSession._(_i1.JSObject _) implements _i1.JSObject {
     _i1.JSAny options,
   ]);
 
+  /// Property [persistentAnchors]
+  ///
+  /// readonly persistentAnchors?: string[]
+  external _i1.JSArray<_i1.JSString>? get persistentAnchors;
+
   /// Method [initiateRoomCapture]
   ///
   /// Returns:
@@ -1092,6 +1107,26 @@ extension type XRSession._(_i1.JSObject _) implements _i1.JSObject {
   ///
   /// readonly depthDataFormat?: XRDepthDataFormat | undefined
   external XRDepthDataFormat? get depthDataFormat;
+
+  /// Property [depthType]
+  ///
+  /// readonly depthType?: XRDepthType | undefined
+  external XRDepthType? get depthType;
+
+  /// Property [depthActive]
+  ///
+  /// readonly depthActive?: boolean | undefined
+  external _i1.JSBoolean? get depthActive;
+
+  /// Property [pauseDepthSensing]
+  ///
+  /// readonly pauseDepthSensing?: (() => void) | undefined
+  external _i1.JSFunction? get pauseDepthSensing;
+
+  /// Property [resumeDepthSensing]
+  ///
+  /// readonly resumeDepthSensing?: (() => void) | undefined
+  external _i1.JSFunction? get resumeDepthSensing;
 }
 
 /// Class [XRViewerPose]
@@ -1192,10 +1227,15 @@ typedef XRAnchorSet = _i4.Set<XRAnchor>;
 
 /// Class [XRAnchor]
 extension type XRAnchor._(_i1.JSObject _) implements _i1.JSObject {
+  /// Property [requestPersistentHandle]
+  ///
+  /// requestPersistentHandle?: () => Promise
+  external _i1.JSFunction? requestPersistentHandle;
+
   /// Property [anchorSpace]
   ///
-  /// anchorSpace: XRSpace
-  external XRSpace anchorSpace;
+  /// readonly anchorSpace: XRSpace
+  external XRSpace get anchorSpace;
 
   /// Method [delete]
   ///
@@ -1262,7 +1302,7 @@ extension type XRTransientInputHitTestResult.$(_i1.JSObject _)
 extension type XRHitTestResult._(_i1.JSObject _) implements _i1.JSObject {
   /// Property [createAnchor]
   ///
-  /// createAnchor?: (pose: XRRigidTransform) => Promise | undefined
+  /// createAnchor?: () => Promise
   external _i1.JSFunction? createAnchor;
 
   /// Method [getPose]
@@ -2444,6 +2484,11 @@ typedef XRDepthUsage = _i1.JSString;
 /// "luminance-alpha" | "float32" | "unsigned-short"
 typedef XRDepthDataFormat = _i1.JSString;
 
+/// Typedef [XRDepthType]
+///
+/// "raw" | "smooth"
+typedef XRDepthType = _i1.JSString;
+
 /// Interface [XRDepthStateInit]
 extension type XRDepthStateInit.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [usagePreference]
@@ -2455,6 +2500,16 @@ extension type XRDepthStateInit.$(_i1.JSObject _) implements _i1.JSObject {
   ///
   /// dataFormatPreference: XRDepthDataFormat[]
   external _i1.JSArray<XRDepthDataFormat> dataFormatPreference;
+
+  /// Property [depthTypeRequest]
+  ///
+  /// depthTypeRequest?: XRDepthType[] | undefined
+  external _i1.JSArray<XRDepthType>? depthTypeRequest;
+
+  /// Property [matchDepthView]
+  ///
+  /// matchDepthView?: boolean | undefined
+  external _i1.JSBoolean? matchDepthView;
 }
 
 /// Interface [XRDepthInformation]
@@ -2478,6 +2533,16 @@ extension type XRDepthInformation.$(_i1.JSObject _) implements _i1.JSObject {
   ///
   /// readonly rawValueToMeters: number
   external _i1.JSNumber get rawValueToMeters;
+
+  /// Property [transform]
+  ///
+  /// readonly transform?: XRRigidTransform | undefined
+  external XRRigidTransform? get transform;
+
+  /// Property [projectionMatrix]
+  ///
+  /// readonly projectionMatrix?: Float32Array | undefined
+  external _i1.JSFloat32Array? get projectionMatrix;
 }
 
 /// Interface [XRCPUDepthInformation]
