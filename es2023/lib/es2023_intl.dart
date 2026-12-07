@@ -1560,8 +1560,8 @@ extension type Segments.$(_i1.JSObject _) implements _i1.JSObject {
   /// - codeUnitIndex: number
   ///
   /// Returns:
-  /// - SegmentData
-  external SegmentData containing([_i1.JSNumber codeUnitIndex]);
+  /// - SegmentData | undefined
+  external SegmentData? containing([_i1.JSNumber codeUnitIndex]);
 }
 
 /// Interface [SegmentData]
@@ -1614,9 +1614,32 @@ extension type NumberFormatOptionsUseGroupingRegistry.$(_i1.JSObject _)
   external _i1.JSAny always;
 }
 
+/// Interface [NumberFormatRangePartTypeRegistry]
+extension type NumberFormatRangePartTypeRegistry.$(_i1.JSObject _)
+    implements NumberFormatPartTypeRegistry {
+  /// Property [approximatelySign]
+  ///
+  /// approximatelySign:
+  external _i1.JSAny approximatelySign;
+}
+
+/// Typedef [NumberFormatRangePartTypes]
+///
+/// keyof NumberFormatRangePartTypeRegistry
+typedef NumberFormatRangePartTypes = _i1.JSString;
+
 /// Interface [NumberRangeFormatPart]
-extension type NumberRangeFormatPart.$(_i1.JSObject _)
-    implements NumberFormatPart {
+extension type NumberRangeFormatPart.$(_i1.JSObject _) implements _i1.JSObject {
+  /// Property [type]
+  ///
+  /// type: NumberFormatRangePartTypes
+  external NumberFormatRangePartTypes type;
+
+  /// Property [value]
+  ///
+  /// value: string
+  external _i1.JSString value;
+
   /// Property [source]
   ///
   /// source: "startRange" | "endRange" | "shared"
@@ -1657,7 +1680,7 @@ extension type CollatorOptions.$(_i1.JSObject _) implements _i1.JSObject {
 
   /// Property [collation]
   ///
-  /// collation?: "big5han" | "compat" | "dict" | "direct" | "ducet" | "emoji" | "eor" | "gb2312" | "phonebk" | "phonetic" | "pinyin" | "reformed" | "searchjl" | "stroke" | "trad" | "unihan" | "zhuyin" | undefined
+  /// collation?: "big5han" | "compat" | "default" | "dict" | "direct" | "ducet" | "emoji" | "eor" | "gb2312" | "phonebk" | "phonetic" | "pinyin" | "reformed" | "searchjl" | "stroke" | "trad" | "unihan" | "zhuyin" | undefined
   external _i1.JSString? collation;
 
   /// Property [ignorePunctuation]

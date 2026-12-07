@@ -549,12 +549,12 @@ extension type WeakMap<K extends WeakKey, V extends _i1.JSAny>.$(_i1.JSObject _)
   /// Constructor
   ///
   /// Type Parameters:
-  /// - K extends WeakKey
-  /// - V
+  /// - K extends WeakKey = WeakKey
+  /// - V = any
   ///
   /// Parameters:
-  /// - iterable: Iterable
-  external WeakMap.$2(Iterable<_i1.JSAny, _i1.JSAny, _i1.JSAny> iterable);
+  /// - iterable: Iterable | null
+  external WeakMap.$2([Iterable<_i1.JSAny, _i1.JSAny, _i1.JSAny>? iterable]);
 
   /// Method [delete]
   ///
@@ -2888,27 +2888,27 @@ extension type String.$(_i1.JSObject _) implements _i1.JSObject {
   /// Method [padStart]
   ///
   /// Parameters:
-  /// - maxLength: number
-  /// - fillString: string
+  /// - targetLength: number
+  /// - padString: string
   ///
   /// Returns:
   /// - string
   external _i1.JSString padStart(
-    _i1.JSNumber maxLength, [
-    _i1.JSString fillString,
+    _i1.JSNumber targetLength, [
+    _i1.JSString padString,
   ]);
 
   /// Method [padEnd]
   ///
   /// Parameters:
-  /// - maxLength: number
-  /// - fillString: string
+  /// - targetLength: number
+  /// - padString: string
   ///
   /// Returns:
   /// - string
   external _i1.JSString padEnd(
-    _i1.JSNumber maxLength, [
-    _i1.JSString fillString,
+    _i1.JSNumber targetLength, [
+    _i1.JSString padString,
   ]);
 
   /// Method [trimEnd]
@@ -11425,7 +11425,7 @@ extension type Error.$(_i1.JSObject _) implements _i1.JSObject {
 
 /// Interface [RegExpIndicesArray]
 extension type RegExpIndicesArray.$(_i1.JSObject _)
-    implements Array<_i1.JSArray<_i1.JSAny>> {
+    implements Array<_i1.JSAny> {
   /// Property [groups]
   ///
   /// groups?: {  }

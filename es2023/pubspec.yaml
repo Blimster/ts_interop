@@ -1,6 +1,6 @@
 name: es2023
 description: Bindings for the ECMAScript 2023 specification.
-version: 0.2.0
+version: 0.3.0
 repository: https://github.com/blimster/es2023
 
 environment:
