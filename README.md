@@ -12,6 +12,7 @@ This repository contains a set of Dart packages. One package for the generator a
 
 ## Bindings
 
-- [es2023](https://github.com/blimster/ts_interop/es2023)
-- [webxr](https://github.com/blimster/ts_interop/webxr)
-- [threejs](https://github.com/blimster/ts_interop/threejs)
+- [es2023](https://github.com/blimster/ts_interop/tree/main/es2023)
+- [webxr](https://github.com/blimster/ts_interop/tree/main/webxr)
+- [webgpu_api](https://github.com/blimster/ts_interop/tree/main/webgpu_api)
+- [threejs](https://github.com/blimster/ts_interop/tree/main/threejs)

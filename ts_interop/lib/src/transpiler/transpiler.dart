@@ -988,6 +988,13 @@ class Transpiler {
     }).toDartNode(typeParameter);
   }
 
+  DartNode<TypeReference> _transpileTypePredicate(TsTypePredicate typePredicate) {
+    return TypeReference((builder) {
+      builder.symbol = 'JSBoolean';
+      builder.url = dependencies.libraryUrlForType(builder.symbol, typePredicate);
+    }).toDartNode(typePredicate);
+  }
+
   DartNode<TypeReference> _transpileTypeQuery(TsTypeQuery typeQuery) {
     return TypeReference((builder) {
       builder.symbol = 'JSString';
@@ -1018,8 +1025,21 @@ class Transpiler {
       builder.symbol = nameWithoutQualifier;
       builder.url = dependencies.libraryUrlForType(name, typeReference);
       builder.isNullable = isNullable;
-      builder.types.addAll(_transpileNodes<Reference>(type.typeArguments.value).toSpecs(dependencies));
+      builder.types.addAll(
+        type.typeArguments.value.map(_transpileTypeArgument).toSpecs(dependencies),
+      );
     }).toDartNode(typeReference);
+  }
+
+  DartNode<Reference> _transpileTypeArgument(TsNode typeArgument) {
+    if (typeArgument is TsVoidKeyword) {
+      return TypeReference((builder) {
+        builder.symbol = 'JSAny';
+        builder.url = dependencies.libraryUrlForType(builder.symbol, typeArgument);
+      }).toDartNode(typeArgument);
+    }
+
+    return _transpileNode<Reference>(typeArgument);
   }
 
   DartNode<TypeReference> _transpileUndefinedKeyword(TsUndefinedKeyword undefinedKeyword) {
@@ -1143,6 +1163,7 @@ class Transpiler {
       TsTypeLiteral() => _transpileTypeLiteral(node),
       TsTypeOperator() => _transpileTypeOperator(node),
       TsTypeParameter() => _transpileTypeParameter(node),
+      TsTypePredicate() => _transpileTypePredicate(node),
       TsTypeQuery() => _transpileTypeQuery(node),
       TsTypeReference() => _transpileTypeReference(node),
       TsUndefinedKeyword() => _transpileUndefinedKeyword(node),

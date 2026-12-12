@@ -50,6 +50,7 @@ class TypeEvaluator {
       'Uint32Array': ('JSUint32Array', 0),
       'Float32Array': ('JSFloat32Array', 0),
       'Float64Array': ('JSFloat64Array', 0),
+      'Iterable': ('Iterable', 3),
       'Uint8ClampedArray': ('JSUint8ClampedArray', 0),
       'Record': ('JSObject', 0),
       'Extract': ('JSObject', 0),
@@ -74,8 +75,12 @@ class TypeEvaluator {
             limitedTypeArgs.value.add(node.typeArguments.value.first);
           }
         } else if (typeParamCount > 0 && node.typeArguments.value.isNotEmpty) {
-          // For other types with type parameters, take the specified number of parameters
+          // For types such as Iterable<T, TReturn, TNext>, preserve supplied
+          // parameters and fill omitted parameters with JSAny.
           limitedTypeArgs.value.addAll(node.typeArguments.value.take(typeParamCount));
+          while (limitedTypeArgs.value.length < typeParamCount) {
+            limitedTypeArgs.value.add(TsAnyKeyword());
+          }
         }
 
         return TsTypeReference([], TsIdentifier([], newType).toSingleNode(), limitedTypeArgs);
