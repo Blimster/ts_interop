@@ -1,0 +1,30 @@
+dependencies:
+  - dart:
+      package: js_interop
+      library: js_interop
+  - pubDev:
+      package: web
+      library: web
+  - pubDev:
+      package: es2023
+      library: es2023
+  - pubDev:
+      package: webxr
+      library: webxr
+  - pubDev:
+      package: webgpu_api
+      library: webgpu_api
+sanitizer:
+  phases:
+    - typeLiterals
+    - literalAsTypeArgument
+    - mergeModules
+    - mergeInterfaces
+    - mergeInterfacesIntoClasses
+    - missingTypeArgsAndParams
+    - constructorInterfaces
+    - invalidIdentifiers
+    - underscoreIdentifiers
+    - duplicateNameTypeAliases
+dart:
+    version: 3.3.0
