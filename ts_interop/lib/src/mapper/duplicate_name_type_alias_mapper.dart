@@ -59,7 +59,7 @@ TsNode duplicateNameTypeAliasMapper(TsNode node, TypeEvaluator typeEvaluator) {
       case TsTypeReference(
         typeName: SingleNode(value: TsIdentifier(text: String? referenceName)),
       )
-      when referenceName != null && hasExportedVariableConflict(referenceName)) {
+      when hasExportedVariableConflict(referenceName)) {
     node.typeName.update((nameNode) {
       if (nameNode case TsIdentifier(text: _)) {
         return TsIdentifier(nameNode.flags, '$referenceName\$Type');

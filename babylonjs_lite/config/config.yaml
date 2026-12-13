@@ -1,4 +1,9 @@
 dependencies:
+  - static:
+      package: ./type_fixes.dart
+      types:
+        - GPUStorageTextureAccess
+        - GPUFeatureName
   - dart:
       package: js_interop
       library: js_interop

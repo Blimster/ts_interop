@@ -11,7 +11,8 @@ import 'dart:js_interop' as _i1;
 import 'package:es2023/es2023.dart' as _i2;
 import 'package:webgpu_api/webgpu_api.dart' as _i3;
 import 'package:web/web.dart' as _i4;
-import 'package:webxr/webxr.dart' as _i5;
+import './type_fixes.dart' as _i5;
+import 'package:webxr/webxr.dart' as _i6;
 
 /// Typedef [Aabb]
 ///
@@ -4655,7 +4656,7 @@ extension type ComputeStorageTexture.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [accesses]
   ///
   /// readonly accesses: readonly GPUStorageTextureAccess[]
-  external _i1.JSArray<_i3.GPUStorageTextureAccess> get accesses;
+  external _i1.JSArray<_i5.GPUStorageTextureAccess> get accesses;
 
   /// Property [sampledTexture]
   ///
@@ -4863,7 +4864,7 @@ extension type ComputeStorageTextureViewBindingOptions.$(_i1.JSObject _)
   /// Property [access]
   ///
   /// readonly access: GPUStorageTextureAccess
-  external _i3.GPUStorageTextureAccess get access;
+  external _i5.GPUStorageTextureAccess get access;
 
   /// Property [viewDimension]
   ///
@@ -8337,7 +8338,7 @@ external XrHandTracking createXrHandTracking(
 /// - callbacks: XrInputCallbacks
 @_i1.JS('createXrInputManager')
 external XrInputManager createXrInputManager(
-  _i5.XRSession session,
+  _i6.XRSession session,
   XrInputCallbacks callbacks,
 );
 
@@ -11077,7 +11078,7 @@ extension type EngineFeatureOptions.$(_i1.JSObject _) implements EngineOptions {
   /// Property [requiredFeatures]
   ///
   /// readonly requiredFeatures: readonly GPUFeatureName[]
-  external _i1.JSArray<_i3.GPUFeatureName> get requiredFeatures;
+  external _i1.JSArray<_i5.GPUFeatureName> get requiredFeatures;
 }
 
 /// Typedef [EngineGpuErrorCallback]
@@ -14992,7 +14993,7 @@ external _i1.JSBoolean hasDefaultInteractivityFlowInput(_i1.JSString operation);
 @_i1.JS('hasEngineFeature')
 external _i1.JSBoolean hasEngineFeature(
   EngineContext engine,
-  _i3.GPUFeatureName feature,
+  _i5.GPUFeatureName feature,
 );
 
 /// Method [hasMaterialUvTransform]
@@ -34195,7 +34196,7 @@ external void updateUniformBuffer(
 @_i1.JS('updateXrCameraForView')
 external void updateXrCameraForView(
   XrCamera cam,
-  _i5.XRView view,
+  _i6.XRView view,
   _i1.JSNumber rtWidth,
   _i1.JSNumber rtHeight,
   NormalizedViewport viewport,
@@ -34223,7 +34224,7 @@ external void updateXrControllerModels(
 external void updateXrHandTracking(
   XrHandTracking handTracking,
   XrInputManager input,
-  _i5.XRFrame frame,
+  _i6.XRFrame frame,
   _i4.XRReferenceSpace referenceSpace,
 );
 
@@ -34236,7 +34237,7 @@ external void updateXrHandTracking(
 @_i1.JS('updateXrInputPoses')
 external void updateXrInputPoses(
   XrInputManager mgr,
-  _i5.XRFrame frame,
+  _i6.XRFrame frame,
   _i4.XRReferenceSpace referenceSpace,
 );
 
@@ -34264,7 +34265,7 @@ external void updateXrPointer(
 external _i4.XRReferenceSpace updateXrTeleportation(
   XrTeleportation tp,
   XrInputManager input,
-  _i5.XRFrame frame,
+  _i6.XRFrame frame,
   _i4.XRReferenceSpace referenceSpace,
 );
 
@@ -35502,7 +35503,7 @@ extension type XrFeatureHandle.$(_i1.JSObject _) implements _i1.JSObject {
   /// Returns:
   /// - void
   external void update(
-    _i5.XRFrame frame,
+    _i6.XRFrame frame,
     _i4.DOMHighResTimeStamp time,
   );
 
@@ -35538,7 +35539,7 @@ extension type XrGpuBinding.$(_i1.JSObject _) implements _i1.JSObject {
   /// - session: XRSession
   /// - device: GPUDevice
   external XrGpuBinding(
-    _i5.XRSession session,
+    _i6.XRSession session,
     _i3.GPUDevice device,
   );
 
@@ -35554,7 +35555,7 @@ extension type XrGpuBinding.$(_i1.JSObject _) implements _i1.JSObject {
   ///
   /// Returns:
   /// - XRProjectionLayer
-  external _i5.XRProjectionLayer createProjectionLayer(
+  external _i6.XRProjectionLayer createProjectionLayer(
       [XrGpuProjectionLayerInit init]);
 
   /// Method [getViewSubImage]
@@ -35566,8 +35567,8 @@ extension type XrGpuBinding.$(_i1.JSObject _) implements _i1.JSObject {
   /// Returns:
   /// - XrGpuSubImage
   external XrGpuSubImage getViewSubImage(
-    _i5.XRProjectionLayer layer,
-    _i5.XRView view,
+    _i6.XRProjectionLayer layer,
+    _i6.XRView view,
   );
 
   /// Method [getPreferredColorFormat]
@@ -35602,7 +35603,7 @@ extension type XrGpuProjectionLayerInit.$(_i1.JSObject _)
 }
 
 /// Interface [XrGpuSubImage]
-extension type XrGpuSubImage.$(_i1.JSObject _) implements _i5.XRSubImage {
+extension type XrGpuSubImage.$(_i1.JSObject _) implements _i6.XRSubImage {
   /// Property [colorTexture]
   ///
   /// readonly colorTexture: GPUTexture
@@ -35890,7 +35891,7 @@ extension type XrSessionContext.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [session]
   ///
   /// readonly session: XRSession
-  external _i5.XRSession get session;
+  external _i6.XRSession get session;
 
   /// Property [binding]
   ///
@@ -35900,7 +35901,7 @@ extension type XrSessionContext.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [layer]
   ///
   /// readonly layer: XRProjectionLayer
-  external _i5.XRProjectionLayer get layer;
+  external _i6.XRProjectionLayer get layer;
 
   /// Property [referenceSpace]
   ///
