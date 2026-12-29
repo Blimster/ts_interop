@@ -155,18 +155,21 @@ class Transpiler {
     }).toDartNode(anyKeyword);
   }
 
-  DartNode<TypeReference> _transpileArrayType(TsArrayType arrayType) {
+  DartNode<TypeReference> _transpileArrayType(TsArrayType arrayType, {TsNode? context}) {
     return TypeReference((builder) {
       builder.symbol = 'JSArray';
-      builder.url = dependencies.libraryUrlForType(builder.symbol, arrayType);
-      final elementType = _transpileNode<Reference>(arrayType.elementType.value).toSpecs(dependencies);
+      builder.url = dependencies.libraryUrlForType(builder.symbol, context ?? arrayType);
+      final elementType = _transpileNode<Reference>(
+        arrayType.elementType.value,
+        context: context,
+      ).toSpecs(dependencies);
       if (elementType.isNotEmpty) {
         builder.types.add(elementType.first);
       } else {
         builder.types.add(
           TypeReference((builder) {
             builder.symbol = 'JSAny';
-            builder.url = dependencies.libraryUrlForType(builder.symbol, arrayType);
+            builder.url = dependencies.libraryUrlForType(builder.symbol, context ?? arrayType);
           }),
         );
       }
@@ -344,9 +347,7 @@ class Transpiler {
             builder.docs.add('/// member ${member.toCode()}');
             builder.external = true;
             builder.name = member.name.value.nodeName;
-            builder.type = _transpileNode<Reference>(
-              typeEvaluator.evaluateType(member.initializer.value),
-            ).toSpec(dependencies);
+            builder.type = _transpileEvaluatedType(member.initializer.value, member).toSpec(dependencies);
           });
         }),
       );
@@ -451,9 +452,7 @@ class Transpiler {
       builder.external = true;
       builder.name = name;
       builder.types.addAll(_transpileNodes<Reference>(getAccessor.typeParameters.value).toSpecs(dependencies));
-      builder.returns = _transpileNode<TypeReference>(
-        typeEvaluator.evaluateType(getAccessor.type.value),
-      ).toSpec(dependencies);
+      builder.returns = _transpileEvaluatedType(getAccessor.type.value, getAccessor).toSpec(dependencies);
     }).toDartNode(getAccessor);
   }
 
@@ -601,9 +600,7 @@ class Transpiler {
       });
       builder.external = true;
       builder.static = _containsNodeKind(methodDeclaration.modifiers.value, TsNodeKind.staticKeyword);
-      builder.returns = _transpileNode<Reference>(
-        typeEvaluator.evaluateType(methodDeclaration.type.value),
-      ).toSpec(dependencies);
+      builder.returns = _transpileEvaluatedType(methodDeclaration.type.value, methodDeclaration).toSpec(dependencies);
       builder.name = methodDeclaration.name.value.nodeName;
       builder.types.addAll(_transpileNodes<Reference>(methodDeclaration.typeParameters.value).toSpecs(dependencies));
       builder.requiredParameters.addAll(
@@ -649,9 +646,7 @@ class Transpiler {
         );
       });
       builder.external = true;
-      builder.returns = _transpileNode<Reference>(
-        typeEvaluator.evaluateType(methodSignature.type.value),
-      ).toSpec(dependencies);
+      builder.returns = _transpileEvaluatedType(methodSignature.type.value, methodSignature).toSpec(dependencies);
       builder.name = methodSignature.name.value.nodeName;
       builder.types.addAll(_transpileNodes<Reference>(methodSignature.typeParameters.value).toSpecs(dependencies));
       builder.requiredParameters.addAll(
@@ -749,15 +744,15 @@ class Transpiler {
     return library.toDartNode<Library>(package);
   }
 
-  DartNode<Reference> _transpileParenthesizedType(TsParenthesizedType parenthesizedType) {
-    return _transpileNode<Reference>(parenthesizedType.type.value);
+  DartNode<Reference> _transpileParenthesizedType(TsParenthesizedType parenthesizedType, {TsNode? context}) {
+    return _transpileNode<Reference>(parenthesizedType.type.value, context: context);
   }
 
   DartParameter _transpileParameter(TsParameter parameter) {
     final isOptional = parameter.questionToken.value != null;
     return Parameter((builder) {
       builder.name = _sanitizeParamName(parameter.name.value.nodeName);
-      builder.type = _transpileNode<Reference>(typeEvaluator.evaluateType(parameter.type.value)).toSpec(dependencies);
+      builder.type = _transpileEvaluatedType(parameter.type.value, parameter).toSpec(dependencies);
     }).toDartNode(parameter, isOptional);
   }
 
@@ -768,9 +763,7 @@ class Transpiler {
           TsArrayType(elementType: final elementType) => elementType.value,
           final type => type,
         };
-        final type = _transpileNode<TypeReference>(
-          typeEvaluator.evaluateType(restType),
-        ).toSpec(dependencies)?.copyWith(isNullable: true);
+        final type = _transpileEvaluatedType(restType, node).toSpec(dependencies)?.copyWith(isNullable: true);
         final name = _sanitizeParamName(node.name.value.nodeName);
         return List.generate(
           5,
@@ -792,6 +785,8 @@ class Transpiler {
     final sourcePropertyName = propertyDeclaration.name.value.nodeName;
     final propertyName = _propertyName(propertyDeclaration.type.value, sourcePropertyName);
     final originalName = propertyDeclaration.meta.originalName ?? sourcePropertyName;
+    final type = _transpileEvaluatedType(propertyDeclaration.type.value, propertyDeclaration).toSpec(dependencies);
+    final propertyType = propertyDeclaration.questionToken.value != null ? type?.copyWith(isNullable: true) : type;
     if (readonly) {
       return Method((builder) {
         builder.docs.add('/// Property [${propertyDeclaration.name.value.nodeName}]');
@@ -803,9 +798,7 @@ class Transpiler {
         builder.type = MethodType.getter;
         builder.external = true;
         builder.name = propertyName;
-        builder.returns = _transpileNode<TypeReference>(
-          typeEvaluator.evaluateType(propertyDeclaration.type.value),
-        ).toSpec(dependencies)?.copyWith(isNullable: propertyDeclaration.questionToken.value != null);
+        builder.returns = propertyType;
       }).toDartNode(propertyDeclaration);
     } else {
       return Field((builder) {
@@ -817,9 +810,7 @@ class Transpiler {
         }
         builder.external = true;
         builder.name = propertyName;
-        builder.type = _transpileNode<TypeReference>(
-          typeEvaluator.evaluateType(propertyDeclaration.type.value),
-        ).toSpec(dependencies)?.copyWith(isNullable: propertyDeclaration.questionToken.value != null);
+        builder.type = propertyType;
       }).toDartNode(propertyDeclaration);
     }
   }
@@ -829,6 +820,8 @@ class Transpiler {
     final sourcePropertyName = propertySignature.name.value.nodeName;
     final propertyName = _propertyName(propertySignature.type.value, sourcePropertyName);
     final originalName = propertySignature.meta.originalName ?? sourcePropertyName;
+    final type = _transpileEvaluatedType(propertySignature.type.value, propertySignature).toSpec(dependencies);
+    final propertyType = propertySignature.questionToken.value != null ? type?.copyWith(isNullable: true) : type;
     if (readonly) {
       return Method((builder) {
         builder.docs.add('/// Property [${propertySignature.name.value.nodeName}]');
@@ -840,9 +833,7 @@ class Transpiler {
         builder.type = MethodType.getter;
         builder.external = true;
         builder.name = propertyName;
-        builder.returns = _transpileNode<TypeReference>(
-          typeEvaluator.evaluateType(propertySignature.type.value),
-        ).toSpec(dependencies)?.copyWith(isNullable: propertySignature.questionToken.value != null);
+        builder.returns = propertyType;
       }).toDartNode(propertySignature);
     } else {
       return Field((builder) {
@@ -854,9 +845,7 @@ class Transpiler {
         }
         builder.external = true;
         builder.name = propertyName;
-        builder.type = _transpileNode<TypeReference>(
-          typeEvaluator.evaluateType(propertySignature.type.value),
-        ).toSpec(dependencies)?.copyWith(isNullable: propertySignature.questionToken.value != null);
+        builder.type = propertyType;
       }).toDartNode(propertySignature);
     }
   }
@@ -917,8 +906,6 @@ class Transpiler {
   }
 
   DartNode<TypeDef> _transpileTypeAliasDeclaration(TsTypeAliasDeclaration typeAliasDeclaration) {
-    final type = typeEvaluator.evaluateType(typeAliasDeclaration.type.value);
-
     final requiredTypeParameters = _collectTypeParameters(typeAliasDeclaration.type, {});
     final currentTypeParameters = {
       for (var tp in typeAliasDeclaration.typeParameters.value.whereType<TsTypeParameter>()) tp.name.value.nodeName: tp,
@@ -942,7 +929,10 @@ class Transpiler {
           ...requiredTypeParameters.values,
         ]).toSpecs(dependencies),
       );
-      builder.definition = _transpileNode<Expression>(type).toSpec(dependencies);
+      builder.definition = _transpileEvaluatedType(
+        typeAliasDeclaration.type.value,
+        typeAliasDeclaration,
+      ).toSpec(dependencies);
     }).toDartNode(typeAliasDeclaration);
   }
 
@@ -1007,7 +997,13 @@ class Transpiler {
     }).toDartNode(typeQuery);
   }
 
-  DartNode<TypeReference> _transpileTypeReference(TsTypeReference typeReference) {
+  DartNode<TypeReference> _transpileEvaluatedType(TsNode? type, TsNode context) {
+    // Evaluated nodes may be detached from the source module.
+    return _transpileTypeReference(typeEvaluator.evaluateType(type), context: type ?? context);
+  }
+
+  DartNode<TypeReference> _transpileTypeReference(TsTypeReference typeReference, {TsNode? context}) {
+    final lookupContext = context ?? typeReference;
     final type = typeEvaluator.evaluateType(typeReference);
 
     if (type.nodeName == '__<VOID>__') {
@@ -1022,49 +1018,52 @@ class Transpiler {
     if (dependencies.isUnresolvedPackageImport(nameWithoutQualifier)) {
       return TypeReference((builder) {
         builder.symbol = 'JSAny';
-        builder.url = dependencies.libraryUrlForType(builder.symbol, typeReference);
+        builder.url = dependencies.libraryUrlForType(builder.symbol, lookupContext);
       }).toDartNode(typeReference);
     }
 
     return TypeReference((builder) {
       builder.symbol = nameWithoutQualifier;
-      builder.url = dependencies.libraryUrlForType(name, typeReference);
+      builder.url = dependencies.libraryUrlForType(name, lookupContext);
       builder.isNullable = isNullable;
       builder.types.addAll(
-        type.typeArguments.value.map(_transpileTypeArgument).toSpecs(dependencies),
+        type.typeArguments.value
+            .map((argument) => _transpileTypeArgument(argument, lookupContext))
+            .toSpecs(dependencies),
       );
     }).toDartNode(typeReference);
   }
 
-  DartNode<Reference> _transpileTypeArgument(TsNode typeArgument) {
+  DartNode<Reference> _transpileTypeArgument(TsNode typeArgument, TsNode context) {
     if (typeArgument is TsVoidKeyword) {
       return TypeReference((builder) {
         builder.symbol = 'JSAny';
-        builder.url = dependencies.libraryUrlForType(builder.symbol, typeArgument);
+        builder.url = dependencies.libraryUrlForType(builder.symbol, context);
       }).toDartNode(typeArgument);
     }
 
-    return _transpileNode<Reference>(typeArgument);
+    return _transpileNode<Reference>(typeArgument, context: context);
   }
 
   DartNode<TypeReference> _transpileUndefinedKeyword(TsUndefinedKeyword undefinedKeyword) {
     return _nullType.toDartNode(undefinedKeyword);
   }
 
-  DartNode<Reference> _transpileUnionType(TsUnionType unionType) {
+  DartNode<Reference> _transpileUnionType(TsUnionType unionType, {TsNode? context}) {
+    final lookupContext = context ?? unionType;
     final types = typeEvaluator.evaluateTypes(unionType.types.value);
     if (types.length == 1) {
       if (dependencies.isUnresolvedPackageImport(types.first.nodeName?.replaceAll('?', ''))) {
         return TypeReference((builder) {
           builder.symbol = 'JSAny';
-          builder.url = dependencies.libraryUrlForType(builder.symbol, unionType);
+          builder.url = dependencies.libraryUrlForType(builder.symbol, lookupContext);
         }).toDartNode(unionType);
       }
-      return _transpileTypeReference(types.first);
+      return _transpileTypeReference(types.first, context: lookupContext);
     }
     return TypeReference((builder) {
       builder.symbol = 'JSAny';
-      builder.url = dependencies.libraryUrlForType(builder.symbol, unionType);
+      builder.url = dependencies.libraryUrlForType(builder.symbol, lookupContext);
     }).toDartNode(unionType);
   }
 
@@ -1115,7 +1114,7 @@ class Transpiler {
     return _voidType.toDartNode(voidKeyword);
   }
 
-  DartNode<S> _transpileNode<S extends Spec>(TsNode? node) {
+  DartNode<S> _transpileNode<S extends Spec>(TsNode? node, {TsNode? context}) {
     final DartNode transpiledNode = switch (node) {
       null => DartNode.empty<S>(Ts$Null()),
       Ts$Null() => DartNode.empty<S>(node),
@@ -1123,7 +1122,7 @@ class Transpiler {
       Ts$Removed() => DartNode.empty<S>(node),
       Ts$Dependencies() => DartNode.empty<S>(node),
       TsAnyKeyword() => _transpileAnyKeyword(node),
-      TsArrayType() => _transpileArrayType(node),
+      TsArrayType() => _transpileArrayType(node, context: context),
       TsBigIntKeyword() => _transpileBigIntKeyword(node),
       TsBooleanKeyword() => _transpileBooleanKeyword(node),
       TsCallSignature() => DartNode.empty<S>(node),
@@ -1154,7 +1153,7 @@ class Transpiler {
       TsNumericLiteral() => _transpileNumericLiteral(node),
       TsObjectKeyword() => _transpileObjectKeyword(node),
       TsPackage() => _transpilePackage(node),
-      TsParenthesizedType() => _transpileParenthesizedType(node),
+      TsParenthesizedType() => _transpileParenthesizedType(node, context: context),
       TsParameter() => _transpileParameter(node),
       TsPropertyDeclaration() => _transpilePropertyDeclaration(node),
       TsPropertySignature() => _transpilePropertySignature(node),
@@ -1170,9 +1169,9 @@ class Transpiler {
       TsTypeParameter() => _transpileTypeParameter(node),
       TsTypePredicate() => _transpileTypePredicate(node),
       TsTypeQuery() => _transpileTypeQuery(node),
-      TsTypeReference() => _transpileTypeReference(node),
+      TsTypeReference() => _transpileTypeReference(node, context: context),
       TsUndefinedKeyword() => _transpileUndefinedKeyword(node),
-      TsUnionType() => _transpileUnionType(node),
+      TsUnionType() => _transpileUnionType(node, context: context),
       TsUnknownKeyword() => _transpileUnknownKeyword(node),
       TsVariableDeclaration() => _transpileVariableDeclaration(node),
       TsVariableDeclarationList() => _transpileVariableDeclarationList(node),
