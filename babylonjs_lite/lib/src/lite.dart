@@ -25,12 +25,12 @@ extension type AccessibilityNode.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [tag]
   ///
   /// tag: AccessibilityTag | null
-  external AccessibilityTag tag;
+  external AccessibilityTag? tag;
 
   /// Property [parent]
   ///
   /// parent: AccessibilityNode | null
-  external AccessibilityNode parent;
+  external AccessibilityNode? parent;
 
   /// Property [hidden]
   ///
@@ -1455,7 +1455,7 @@ extension type ArcRotateCamera.$(_i1.JSObject _)
   /// Property [parent]
   ///
   /// parent: IWorldMatrixProvider | null
-  external IWorldMatrixProvider parent;
+  external IWorldMatrixProvider? parent;
 
   /// Property [worldMatrix]
   ///
@@ -2181,7 +2181,7 @@ extension type AxisDragGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [useLocalCoordinates]
   ///
@@ -2247,7 +2247,7 @@ extension type AxisScaleGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [useLocalCoordinates]
   ///
@@ -2505,7 +2505,7 @@ extension type BillboardPickInfo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [pickedPoint]
   ///
   /// pickedPoint: [number, number, number] | null
-  external _i1.JSArray<_i1.JSAny> pickedPoint;
+  external _i1.JSArray<_i1.JSAny>? pickedPoint;
 
   /// Property [distance]
   ///
@@ -2737,7 +2737,7 @@ extension type BloomPostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | null
-  external RenderTarget targetTexture;
+  external RenderTarget? targetTexture;
 
   /// Property [outputTexture]
   ///
@@ -2848,7 +2848,7 @@ extension type Bone.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [parent]
   ///
   /// readonly parent: Bone | null
-  external Bone get parent;
+  external Bone? get parent;
 }
 
 /// Method [bounceEase]
@@ -2869,7 +2869,7 @@ extension type BoundingBoxGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [root]
   ///
@@ -3220,7 +3220,7 @@ extension type CameraGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedCamera]
   ///
   /// attachedCamera: Camera | null
-  external Camera attachedCamera;
+  external Camera? attachedCamera;
 
   /// Property [root]
   ///
@@ -3753,12 +3753,12 @@ extension type ClearTextureTask.$(_i1.JSObject _) implements Task {
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | RenderTarget[] | undefined
-  external _i1.JSAny targetTexture;
+  external _i1.JSAny? targetTexture;
 
   /// Property [depthTexture]
   ///
   /// depthTexture: RenderTarget | undefined
-  external RenderTarget depthTexture;
+  external RenderTarget? depthTexture;
 
   /// Property [color]
   ///
@@ -3793,12 +3793,12 @@ extension type ClearTextureTask.$(_i1.JSObject _) implements Task {
   /// Property [outputTexture]
   ///
   /// readonly outputTexture: RenderTarget | undefined
-  external RenderTarget get outputTexture;
+  external RenderTarget? get outputTexture;
 
   /// Property [outputDepthTexture]
   ///
   /// readonly outputDepthTexture: RenderTarget | undefined
-  external RenderTarget get outputDepthTexture;
+  external RenderTarget? get outputDepthTexture;
 }
 
 /// Interface [ClearTextureTaskConfig]
@@ -4662,17 +4662,17 @@ extension type ComputeStorageTexture.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [sampledTexture]
   ///
   /// readonly sampledTexture: Texture2D | null
-  external Texture2D get sampledTexture;
+  external Texture2D? get sampledTexture;
 
   /// Property [computeTexture]
   ///
   /// readonly computeTexture: ComputeTextureResource | null
-  external ComputeTextureResource get computeTexture;
+  external ComputeTextureResource? get computeTexture;
 
   /// Property [computeSampler]
   ///
   /// readonly computeSampler: ComputeSampler | null
-  external ComputeSampler get computeSampler;
+  external ComputeSampler? get computeSampler;
 }
 
 /// Interface [ComputeStorageTexture2D]
@@ -5204,7 +5204,7 @@ extension type CopyToTextureTask.$(_i1.JSObject _) implements Task {
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | undefined
-  external RenderTarget targetTexture;
+  external RenderTarget? targetTexture;
 
   /// Property [ownsTargetTexture]
   ///
@@ -5214,12 +5214,12 @@ extension type CopyToTextureTask.$(_i1.JSObject _) implements Task {
   /// Property [resolveTexture]
   ///
   /// resolveTexture: RenderTarget | undefined
-  external RenderTarget resolveTexture;
+  external RenderTarget? resolveTexture;
 
   /// Property [viewport]
   ///
   /// viewport: NormalizedViewport | null | undefined
-  external NormalizedViewport viewport;
+  external NormalizedViewport? viewport;
 
   /// Property [lodLevel]
   ///
@@ -9027,7 +9027,7 @@ extension type DepthOfFieldPostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | null
-  external RenderTarget targetTexture;
+  external RenderTarget? targetTexture;
 
   /// Property [outputTexture]
   ///
@@ -9135,7 +9135,7 @@ extension type DepthPyramid.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [source]
   ///
   /// readonly source: Texture2D | null
-  external Texture2D get source;
+  external Texture2D? get source;
 
   /// Method [build]
   ///
@@ -12133,7 +12133,7 @@ extension type FogVolume.$(_i1.JSObject _) implements SceneNode {
   /// Property [bounds]
   ///
   /// bounds: FogVolumeBounds | null
-  external FogVolumeBounds bounds;
+  external FogVolumeBounds? bounds;
 
   /// Property [space]
   ///
@@ -12183,7 +12183,7 @@ extension type FogVolume.$(_i1.JSObject _) implements SceneNode {
   /// Property [distanceFade]
   ///
   /// distanceFade: readonly [number, number] | null
-  external _i1.JSArray<_i1.JSAny> distanceFade;
+  external _i1.JSArray<_i1.JSAny>? distanceFade;
 
   /// Property [densitySource]
   ///
@@ -12193,7 +12193,7 @@ extension type FogVolume.$(_i1.JSObject _) implements SceneNode {
   /// Property [densityMask]
   ///
   /// readonly densityMask: FogVolumeDensityMask | null
-  external FogVolumeDensityMask get densityMask;
+  external FogVolumeDensityMask? get densityMask;
 }
 
 /// Typedef [FogVolumeBlendMode]
@@ -12470,7 +12470,7 @@ extension type FreeCamera.$(_i1.JSObject _)
   /// Property [parent]
   ///
   /// parent: IWorldMatrixProvider | null
-  external IWorldMatrixProvider parent;
+  external IWorldMatrixProvider? parent;
 
   /// Property [position]
   ///
@@ -12620,7 +12620,7 @@ extension type GaussianPointSplatting.$(_i1.JSObject _)
   /// Property [progress]
   ///
   /// readonly progress: GaussianPointSplattingProgress | null
-  external GaussianPointSplattingProgress get progress;
+  external GaussianPointSplattingProgress? get progress;
 }
 
 /// Typedef [GaussianPointSplattingOptions]
@@ -12811,12 +12811,12 @@ extension type GaussianSplatStreamStats.$(_i1.JSObject _)
   /// Property [firstFrameMs]
   ///
   /// readonly firstFrameMs: number | null
-  external _i1.JSNumber get firstFrameMs;
+  external _i1.JSNumber? get firstFrameMs;
 
   /// Property [error]
   ///
   /// readonly error: Error | null
-  external _i2.Error get error;
+  external _i2.Error? get error;
 }
 
 /// Interface [GaussianSplattingMesh]
@@ -12930,7 +12930,7 @@ extension type GeometryRendererTask.$(_i1.JSObject _) implements Task {
   /// Property [outputTexture]
   ///
   /// readonly outputTexture: RenderTarget | undefined
-  external RenderTarget get outputTexture;
+  external RenderTarget? get outputTexture;
 
   /// Property [geometryDepthTexture]
   ///
@@ -12940,62 +12940,62 @@ extension type GeometryRendererTask.$(_i1.JSObject _) implements Task {
   /// Property [geometryIrradianceTexture]
   ///
   /// readonly geometryIrradianceTexture: RenderTarget | null
-  external RenderTarget get geometryIrradianceTexture;
+  external RenderTarget? get geometryIrradianceTexture;
 
   /// Property [geometryWorldPositionTexture]
   ///
   /// readonly geometryWorldPositionTexture: RenderTarget | null
-  external RenderTarget get geometryWorldPositionTexture;
+  external RenderTarget? get geometryWorldPositionTexture;
 
   /// Property [geometryLocalPositionTexture]
   ///
   /// readonly geometryLocalPositionTexture: RenderTarget | null
-  external RenderTarget get geometryLocalPositionTexture;
+  external RenderTarget? get geometryLocalPositionTexture;
 
   /// Property [geometryReflectivityTexture]
   ///
   /// readonly geometryReflectivityTexture: RenderTarget | null
-  external RenderTarget get geometryReflectivityTexture;
+  external RenderTarget? get geometryReflectivityTexture;
 
   /// Property [geometryViewDepthTexture]
   ///
   /// readonly geometryViewDepthTexture: RenderTarget | null
-  external RenderTarget get geometryViewDepthTexture;
+  external RenderTarget? get geometryViewDepthTexture;
 
   /// Property [geometryNormalizedViewDepthTexture]
   ///
   /// readonly geometryNormalizedViewDepthTexture: RenderTarget | null
-  external RenderTarget get geometryNormalizedViewDepthTexture;
+  external RenderTarget? get geometryNormalizedViewDepthTexture;
 
   /// Property [geometryScreenspaceDepthTexture]
   ///
   /// readonly geometryScreenspaceDepthTexture: RenderTarget | null
-  external RenderTarget get geometryScreenspaceDepthTexture;
+  external RenderTarget? get geometryScreenspaceDepthTexture;
 
   /// Property [geometryViewNormalTexture]
   ///
   /// readonly geometryViewNormalTexture: RenderTarget | null
-  external RenderTarget get geometryViewNormalTexture;
+  external RenderTarget? get geometryViewNormalTexture;
 
   /// Property [geometryWorldNormalTexture]
   ///
   /// readonly geometryWorldNormalTexture: RenderTarget | null
-  external RenderTarget get geometryWorldNormalTexture;
+  external RenderTarget? get geometryWorldNormalTexture;
 
   /// Property [geometryAlbedoTexture]
   ///
   /// readonly geometryAlbedoTexture: RenderTarget | null
-  external RenderTarget get geometryAlbedoTexture;
+  external RenderTarget? get geometryAlbedoTexture;
 
   /// Property [geometryLinearVelocityTexture]
   ///
   /// readonly geometryLinearVelocityTexture: RenderTarget | null
-  external RenderTarget get geometryLinearVelocityTexture;
+  external RenderTarget? get geometryLinearVelocityTexture;
 
   /// Property [geometryMeshBlendTagTexture]
   ///
   /// readonly geometryMeshBlendTagTexture: RenderTarget | null
-  external RenderTarget get geometryMeshBlendTagTexture;
+  external RenderTarget? get geometryMeshBlendTagTexture;
 
   /// Property [geometryEnvironmentSpecularTexture]
   ///
@@ -13201,7 +13201,7 @@ extension type GeospatialCamera.$(_i1.JSObject _)
   /// Property [parent]
   ///
   /// parent: IWorldMatrixProvider | null
-  external IWorldMatrixProvider parent;
+  external IWorldMatrixProvider? parent;
 
   /// Property [position]
   ///
@@ -13325,7 +13325,7 @@ extension type GeospatialLimits.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [pitchDisabledRadiusScale]
   ///
   /// pitchDisabledRadiusScale: GeospatialLimits$PitchDisabledRadiusScale$TypeLiteral | null
-  external GeospatialLimits$PitchDisabledRadiusScale$TypeLiteral
+  external GeospatialLimits$PitchDisabledRadiusScale$TypeLiteral?
       pitchDisabledRadiusScale;
 
   /// Property [yawMin]
@@ -14470,17 +14470,17 @@ extension type GlowPostProcessTask.$(_i1.JSObject _) implements Task {
   /// Property [resolveTexture]
   ///
   /// resolveTexture: RenderTarget | undefined
-  external RenderTarget resolveTexture;
+  external RenderTarget? resolveTexture;
 
   /// Property [meshes]
   ///
   /// meshes: readonly Mesh[] | undefined
-  external _i1.JSArray<Mesh> meshes;
+  external _i1.JSArray<Mesh>? meshes;
 
   /// Property [camera]
   ///
   /// camera: Camera | null
-  external Camera camera;
+  external Camera? camera;
 
   /// Property [intensity]
   ///
@@ -14510,12 +14510,12 @@ extension type GlowPostProcessTask.$(_i1.JSObject _) implements Task {
   /// Property [customEmissiveColorSelector]
   ///
   /// customEmissiveColorSelector: GlowEmissiveColorSelector | undefined
-  external GlowEmissiveColorSelector customEmissiveColorSelector;
+  external GlowEmissiveColorSelector? customEmissiveColorSelector;
 
   /// Property [customEmissiveTextureSelector]
   ///
   /// customEmissiveTextureSelector: GlowEmissiveTextureSelector | undefined
-  external GlowEmissiveTextureSelector customEmissiveTextureSelector;
+  external GlowEmissiveTextureSelector? customEmissiveTextureSelector;
 
   /// Property [emissiveTexture]
   ///
@@ -15337,7 +15337,7 @@ extension type IParentable.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [parent]
   ///
   /// parent: IWorldMatrixProvider | null
-  external IWorldMatrixProvider parent;
+  external IWorldMatrixProvider? parent;
 }
 
 /// Interface [IridescenceProps]
@@ -15807,7 +15807,7 @@ extension type LightCookie.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [parent]
   ///
   /// parent: IWorldMatrixProvider | null
-  external IWorldMatrixProvider parent;
+  external IWorldMatrixProvider? parent;
 
   /// Property [gammaSpace]
   ///
@@ -15873,7 +15873,7 @@ extension type LightGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedLight]
   ///
   /// attachedLight: LightBase | null
-  external LightBase attachedLight;
+  external LightBase? attachedLight;
 
   /// Property [root]
   ///
@@ -17014,12 +17014,12 @@ extension type MeshBlendingPostProcessTask.$(_i1.JSObject _) implements Task {
   /// Property [baseColorTexture]
   ///
   /// baseColorTexture: RenderTarget | null
-  external RenderTarget baseColorTexture;
+  external RenderTarget? baseColorTexture;
 
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | null
-  external RenderTarget targetTexture;
+  external RenderTarget? targetTexture;
 
   /// Property [camera]
   ///
@@ -17059,7 +17059,7 @@ extension type MeshBlendingPostProcessTask.$(_i1.JSObject _) implements Task {
   /// Property [viewport]
   ///
   /// viewport: NormalizedViewport | null
-  external NormalizedViewport viewport;
+  external NormalizedViewport? viewport;
 
   /// Property [clear]
   ///
@@ -17449,12 +17449,12 @@ extension type MeshIndexedDrawInfo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [indexCount]
   ///
   /// readonly indexCount: number | null
-  external _i1.JSNumber get indexCount;
+  external _i1.JSNumber? get indexCount;
 
   /// Property [instanceCount]
   ///
   /// readonly instanceCount: number | null
-  external _i1.JSNumber get instanceCount;
+  external _i1.JSNumber? get instanceCount;
 }
 
 /// Interface [MeshLoDAsset]
@@ -18068,7 +18068,7 @@ extension type MsaaResolveTask.$(_i1.JSObject _) implements Task {
   /// Property [depthTexture]
   ///
   /// readonly depthTexture: RenderTarget | null
-  external RenderTarget get depthTexture;
+  external RenderTarget? get depthTexture;
 }
 
 /// Interface [MsaaResolveTaskConfig]
@@ -18420,7 +18420,7 @@ extension type NavcatPathPoint.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [nodeRef]
   ///
   /// nodeRef: number | null
-  external _i1.JSNumber nodeRef;
+  external _i1.JSNumber? nodeRef;
 
   /// Property [offMesh]
   ///
@@ -18918,7 +18918,7 @@ extension type NodeConnection.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [source]
   ///
   /// readonly source: NodeConnectionRef | null
-  external NodeConnectionRef get source;
+  external NodeConnectionRef? get source;
 }
 
 /// Interface [NodeConnectionRef]
@@ -19711,7 +19711,7 @@ extension type NodeTextureBinding.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [texture]
   ///
   /// readonly texture: Texture2D | null
-  external Texture2D get texture;
+  external Texture2D? get texture;
 }
 
 /// Variable [nodeTextureBlock]
@@ -20298,22 +20298,22 @@ extension type OrthographicBounds.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [left]
   ///
   /// left: number | null
-  external _i1.JSNumber left;
+  external _i1.JSNumber? left;
 
   /// Property [right]
   ///
   /// right: number | null
-  external _i1.JSNumber right;
+  external _i1.JSNumber? right;
 
   /// Property [bottom]
   ///
   /// bottom: number | null
-  external _i1.JSNumber bottom;
+  external _i1.JSNumber? bottom;
 
   /// Property [top]
   ///
   /// top: number | null
-  external _i1.JSNumber top;
+  external _i1.JSNumber? top;
 }
 
 /// Interface [OrthographicBoundsOptions]
@@ -20551,12 +20551,12 @@ extension type ParsedParticleInput.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [targetBlockId]
   ///
   /// readonly targetBlockId: number | null
-  external _i1.JSNumber get targetBlockId;
+  external _i1.JSNumber? get targetBlockId;
 
   /// Property [targetConnectionName]
   ///
   /// readonly targetConnectionName: string | null
-  external _i1.JSString get targetConnectionName;
+  external _i1.JSString? get targetConnectionName;
 
   /// Property [value]
   ///
@@ -20937,47 +20937,47 @@ extension type ParticleSystem.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [texture]
   ///
   /// texture: Texture2D | null
-  external Texture2D texture;
+  external Texture2D? texture;
 
   /// Property [createLifeTime]
   ///
   /// createLifeTime: ParticleStep | null
-  external ParticleStep createLifeTime;
+  external ParticleStep? createLifeTime;
 
   /// Property [createPosition]
   ///
   /// createPosition: ParticleStep | null
-  external ParticleStep createPosition;
+  external ParticleStep? createPosition;
 
   /// Property [createDirection]
   ///
   /// createDirection: ParticleStep | null
-  external ParticleStep createDirection;
+  external ParticleStep? createDirection;
 
   /// Property [createEmitPower]
   ///
   /// createEmitPower: ParticleStep | null
-  external ParticleStep createEmitPower;
+  external ParticleStep? createEmitPower;
 
   /// Property [createSize]
   ///
   /// createSize: ParticleStep | null
-  external ParticleStep createSize;
+  external ParticleStep? createSize;
 
   /// Property [createAngle]
   ///
   /// createAngle: ParticleStep | null
-  external ParticleStep createAngle;
+  external ParticleStep? createAngle;
 
   /// Property [createColor]
   ///
   /// createColor: ParticleStep | null
-  external ParticleStep createColor;
+  external ParticleStep? createColor;
 
   /// Property [createColorDead]
   ///
   /// createColorDead: ParticleStep | null
-  external ParticleStep createColorDead;
+  external ParticleStep? createColorDead;
 
   /// Property [updateSteps]
   ///
@@ -22076,7 +22076,7 @@ extension type PhysicsTriggerBodyInfo.$(_i1.JSObject _)
   /// Property [bodyA]
   ///
   /// bodyA: PhysicsBody | null
-  external PhysicsBody bodyA;
+  external PhysicsBody? bodyA;
 
   /// Property [bodyAIndex]
   ///
@@ -22086,7 +22086,7 @@ extension type PhysicsTriggerBodyInfo.$(_i1.JSObject _)
   /// Property [bodyB]
   ///
   /// bodyB: PhysicsBody | null
-  external PhysicsBody bodyB;
+  external PhysicsBody? bodyB;
 
   /// Property [bodyBIndex]
   ///
@@ -22240,32 +22240,32 @@ extension type PickingInfo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [pickedPoint]
   ///
   /// pickedPoint: [number, number, number] | null
-  external _i1.JSArray<_i1.JSAny> pickedPoint;
+  external _i1.JSArray<_i1.JSAny>? pickedPoint;
 
   /// Property [pickedNormal]
   ///
   /// pickedNormal: [number, number, number] | null
-  external _i1.JSArray<_i1.JSAny> pickedNormal;
+  external _i1.JSArray<_i1.JSAny>? pickedNormal;
 
   /// Property [pickedNormalWorld]
   ///
   /// pickedNormalWorld: [number, number, number] | null
-  external _i1.JSArray<_i1.JSAny> pickedNormalWorld;
+  external _i1.JSArray<_i1.JSAny>? pickedNormalWorld;
 
   /// Property [pickedFaceNormal]
   ///
   /// pickedFaceNormal: [number, number, number] | null
-  external _i1.JSArray<_i1.JSAny> pickedFaceNormal;
+  external _i1.JSArray<_i1.JSAny>? pickedFaceNormal;
 
   /// Property [pickedFaceNormalWorld]
   ///
   /// pickedFaceNormalWorld: [number, number, number] | null
-  external _i1.JSArray<_i1.JSAny> pickedFaceNormalWorld;
+  external _i1.JSArray<_i1.JSAny>? pickedFaceNormalWorld;
 
   /// Property [pickedMesh]
   ///
   /// pickedMesh: Mesh | GaussianSplattingMesh | null
-  external _i1.JSAny pickedMesh;
+  external _i1.JSAny? pickedMesh;
 
   /// Property [faceId]
   ///
@@ -22295,7 +22295,7 @@ extension type PickingInfo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [ray]
   ///
   /// ray: Ray | null
-  external Ray ray;
+  external Ray? ray;
 }
 
 /// Method [pickMeshesWithRay]
@@ -22490,7 +22490,7 @@ extension type PlaneDragGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [useLocalCoordinates]
   ///
@@ -22564,7 +22564,7 @@ extension type PlaneRotationGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [useLocalCoordinates]
   ///
@@ -22936,7 +22936,7 @@ extension type PointerDragEndEvent.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [pointerEvent]
   ///
   /// pointerEvent: PointerEvent | null
-  external _i4.PointerEvent pointerEvent;
+  external _i4.PointerEvent? pointerEvent;
 }
 
 /// Interface [PointerDragMoveEvent]
@@ -23073,7 +23073,7 @@ extension type PointerInput.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [pointerId]
   ///
   /// pointerId: number | null
-  external _i1.JSNumber pointerId;
+  external _i1.JSNumber? pointerId;
 
   /// Property [pointerType]
   ///
@@ -23223,7 +23223,7 @@ extension type PositionGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [xGizmo]
   ///
@@ -23243,17 +23243,17 @@ extension type PositionGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [xPlaneGizmo]
   ///
   /// readonly xPlaneGizmo: PlaneDragGizmo | null
-  external PlaneDragGizmo get xPlaneGizmo;
+  external PlaneDragGizmo? get xPlaneGizmo;
 
   /// Property [yPlaneGizmo]
   ///
   /// readonly yPlaneGizmo: PlaneDragGizmo | null
-  external PlaneDragGizmo get yPlaneGizmo;
+  external PlaneDragGizmo? get yPlaneGizmo;
 
   /// Property [zPlaneGizmo]
   ///
   /// readonly zPlaneGizmo: PlaneDragGizmo | null
-  external PlaneDragGizmo get zPlaneGizmo;
+  external PlaneDragGizmo? get zPlaneGizmo;
 }
 
 /// Interface [PositionGizmoOptions]
@@ -23290,12 +23290,12 @@ extension type PostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | null
-  external RenderTarget targetTexture;
+  external RenderTarget? targetTexture;
 
   /// Property [resolveTexture]
   ///
   /// resolveTexture: RenderTarget | null
-  external RenderTarget resolveTexture;
+  external RenderTarget? resolveTexture;
 
   /// Property [alphaMode]
   ///
@@ -23305,7 +23305,7 @@ extension type PostProcessTask.$(_i1.JSObject _)
   /// Property [viewport]
   ///
   /// viewport: NormalizedViewport | null
-  external NormalizedViewport viewport;
+  external NormalizedViewport? viewport;
 
   /// Property [clear]
   ///
@@ -24102,7 +24102,7 @@ extension type RaycastResult.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [body]
   ///
   /// body: PhysicsBody | null
-  external PhysicsBody body;
+  external PhysicsBody? body;
 
   /// Property [bodyIndex]
   ///
@@ -24272,7 +24272,7 @@ extension type RectAreaLight.$(_i1.JSObject _) implements LightBase {
   /// Property [emissionTexture]
   ///
   /// emissionTexture: Texture2D | null
-  external Texture2D emissionTexture;
+  external Texture2D? emissionTexture;
 
   /// Property [lightType]
   ///
@@ -25160,7 +25160,7 @@ extension type RenderTargetTextureResult.$(_i1.JSObject _)
   /// Property [depthTexture]
   ///
   /// readonly depthTexture: Texture2D | null
-  external Texture2D get depthTexture;
+  external Texture2D? get depthTexture;
 }
 
 /// Interface [RenderTask]
@@ -25545,7 +25545,7 @@ extension type RotationGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [xGizmo]
   ///
@@ -25694,7 +25694,7 @@ extension type ScaleGizmo.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [attachedNode]
   ///
   /// attachedNode: SceneNode | null
-  external SceneNode attachedNode;
+  external SceneNode? attachedNode;
 
   /// Property [xGizmo]
   ///
@@ -25845,12 +25845,12 @@ extension type SceneColorGrab.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [texture]
   ///
   /// readonly texture: Texture2D | null
-  external Texture2D get texture;
+  external Texture2D? get texture;
 
   /// Property [depthTexture]
   ///
   /// readonly depthTexture: Texture2D | null
-  external Texture2D get depthTexture;
+  external Texture2D? get depthTexture;
 }
 
 /// Interface [SceneContext]
@@ -25868,7 +25868,7 @@ extension type SceneContext.$(_i1.JSObject _) implements RenderingContext_2 {
   /// Property [camera]
   ///
   /// camera: Camera | null
-  external Camera camera;
+  external Camera? camera;
 
   /// Property [lights]
   ///
@@ -25893,12 +25893,12 @@ extension type SceneContext.$(_i1.JSObject _) implements RenderingContext_2 {
   /// Property [fog]
   ///
   /// fog: FogConfig | null
-  external FogConfig fog;
+  external FogConfig? fog;
 
   /// Property [clipPlane]
   ///
   /// clipPlane: ClipPlane | null
-  external ClipPlane clipPlane;
+  external ClipPlane? clipPlane;
 
   /// Property [shadowGenerators]
   ///
@@ -25978,7 +25978,7 @@ extension type SceneNode.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [parent]
   ///
   /// parent: IWorldMatrixProvider | null
-  external IWorldMatrixProvider parent;
+  external IWorldMatrixProvider? parent;
 
   /// Property [metadata]
   ///
@@ -26240,7 +26240,7 @@ extension type ScreenSpaceAmbientOcclusionPostProcessTask.$(_i1.JSObject _)
   /// Property [resolveTexture]
   ///
   /// resolveTexture: RenderTarget | null
-  external RenderTarget resolveTexture;
+  external RenderTarget? resolveTexture;
 
   /// Property [camera]
   ///
@@ -26335,7 +26335,7 @@ extension type ScreenSpaceAmbientOcclusionPostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// readonly targetTexture: RenderTarget | null
-  external RenderTarget get targetTexture;
+  external RenderTarget? get targetTexture;
 
   /// Property [occlusionTexture]
   ///
@@ -26528,7 +26528,7 @@ extension type ScreenSpaceContactShadowsPostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// readonly targetTexture: RenderTarget | null
-  external RenderTarget get targetTexture;
+  external RenderTarget? get targetTexture;
 
   /// Property [shadowTexture]
   ///
@@ -26738,7 +26738,7 @@ extension type ScreenSpaceGlobalIlluminationPostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// readonly targetTexture: RenderTarget | null
-  external RenderTarget get targetTexture;
+  external RenderTarget? get targetTexture;
 
   /// Property [illuminationTexture]
   ///
@@ -26748,7 +26748,7 @@ extension type ScreenSpaceGlobalIlluminationPostProcessTask.$(_i1.JSObject _)
   /// Property [albedoTexture]
   ///
   /// readonly albedoTexture: RenderTarget | null
-  external RenderTarget get albedoTexture;
+  external RenderTarget? get albedoTexture;
 }
 
 /// Interface [ScreenSpaceGlobalIlluminationPostProcessTaskConfig]
@@ -26997,7 +26997,7 @@ extension type ScreenSpaceReflectionTask.$(_i1.JSObject _) implements Task {
   /// Property [environment]
   ///
   /// environment: ScreenSpaceReflectionEnvironment | null
-  external ScreenSpaceReflectionEnvironment environment;
+  external ScreenSpaceReflectionEnvironment? environment;
 
   /// Property [environmentIntensity]
   ///
@@ -30099,25 +30099,25 @@ extension type SkeletonData.$(_i1.JSObject _) implements _i1.JSObject {
   ///
   /// readonly jointsoneBuffer: GPUBuffer | null
   @_i1.JS('joints1Buffer')
-  external _i3.GPUBuffer get jointsoneBuffer;
+  external _i3.GPUBuffer? get jointsoneBuffer;
 
   /// Property [weightsoneBuffer]
   ///
   /// readonly weightsoneBuffer: GPUBuffer | null
   @_i1.JS('weights1Buffer')
-  external _i3.GPUBuffer get weightsoneBuffer;
+  external _i3.GPUBuffer? get weightsoneBuffer;
 
   /// Property [jointsone]
   ///
   /// readonly jointsone: Uint16Array | Uint8Array | null
   @_i1.JS('joints1')
-  external _i1.JSAny get jointsone;
+  external _i1.JSAny? get jointsone;
 
   /// Property [weightsone]
   ///
   /// readonly weightsone: Float32Array | null
   @_i1.JS('weights1')
-  external _i1.JSFloat32Array get weightsone;
+  external _i1.JSFloat32Array? get weightsone;
 }
 
 /// Method [slerpVec3ToRef]
@@ -30149,12 +30149,12 @@ extension type SmaaPostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | null
-  external RenderTarget targetTexture;
+  external RenderTarget? targetTexture;
 
   /// Property [viewport]
   ///
   /// viewport: NormalizedViewport | null
-  external NormalizedViewport viewport;
+  external NormalizedViewport? viewport;
 
   /// Property [clear]
   ///
@@ -31337,7 +31337,7 @@ extension type SsaoTask.$(_i1.JSObject _) implements Task {
   /// Property [normalTexture]
   ///
   /// normalTexture: RenderTarget | null
-  external RenderTarget normalTexture;
+  external RenderTarget? normalTexture;
 
   /// Property [enabled]
   ///
@@ -31542,7 +31542,7 @@ extension type StandardMaterialProps.$(_i1.JSObject _) implements Material {
   /// Property [diffuseTexture]
   ///
   /// diffuseTexture: Texture2D | null
-  external Texture2D diffuseTexture;
+  external Texture2D? diffuseTexture;
 
   /// Property [diffuseCoordIndex]
   ///
@@ -32326,7 +32326,7 @@ extension type TaaPostProcessTask.$(_i1.JSObject _)
   /// Property [targetTexture]
   ///
   /// targetTexture: RenderTarget | null
-  external RenderTarget targetTexture;
+  external RenderTarget? targetTexture;
 
   /// Property [outputTexture]
   ///
@@ -34601,13 +34601,13 @@ extension type VatData.$(_i1.JSObject _) implements _i1.JSObject {
   ///
   /// readonly jointsoneBuffer: GPUBuffer | null
   @_i1.JS('joints1Buffer')
-  external _i3.GPUBuffer get jointsoneBuffer;
+  external _i3.GPUBuffer? get jointsoneBuffer;
 
   /// Property [weightsoneBuffer]
   ///
   /// readonly weightsoneBuffer: GPUBuffer | null
   @_i1.JS('weights1Buffer')
-  external _i3.GPUBuffer get weightsoneBuffer;
+  external _i3.GPUBuffer? get weightsoneBuffer;
 }
 
 /// Interface [VatHandle]
@@ -34800,7 +34800,7 @@ extension type VolumetricFog.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [sun]
   ///
   /// sun: DirectionalLight | null
-  external DirectionalLight sun;
+  external DirectionalLight? sun;
 
   /// Property [sunRadianceScale]
   ///
@@ -35428,42 +35428,42 @@ extension type XrControllerComponents.$(_i1.JSObject _)
   /// Property [trigger]
   ///
   /// readonly trigger: XrButtonState | null
-  external XrButtonState get trigger;
+  external XrButtonState? get trigger;
 
   /// Property [squeeze]
   ///
   /// readonly squeeze: XrButtonState | null
-  external XrButtonState get squeeze;
+  external XrButtonState? get squeeze;
 
   /// Property [touchpad]
   ///
   /// readonly touchpad: XrButtonState | null
-  external XrButtonState get touchpad;
+  external XrButtonState? get touchpad;
 
   /// Property [thumbstick]
   ///
   /// readonly thumbstick: XrButtonState | null
-  external XrButtonState get thumbstick;
+  external XrButtonState? get thumbstick;
 
   /// Property [buttonA]
   ///
   /// readonly buttonA: XrButtonState | null
-  external XrButtonState get buttonA;
+  external XrButtonState? get buttonA;
 
   /// Property [buttonB]
   ///
   /// readonly buttonB: XrButtonState | null
-  external XrButtonState get buttonB;
+  external XrButtonState? get buttonB;
 
   /// Property [touchpadAxes]
   ///
   /// readonly touchpadAxes: readonly [number, number] | null
-  external _i1.JSArray<_i1.JSAny> get touchpadAxes;
+  external _i1.JSArray<_i1.JSAny>? get touchpadAxes;
 
   /// Property [thumbstickAxes]
   ///
   /// readonly thumbstickAxes: readonly [number, number] | null
-  external _i1.JSArray<_i1.JSAny> get thumbstickAxes;
+  external _i1.JSArray<_i1.JSAny>? get thumbstickAxes;
 }
 
 /// Typedef [XrControllerMeshFactory]
@@ -35613,12 +35613,12 @@ extension type XrGpuSubImage.$(_i1.JSObject _) implements _i6.XRSubImage {
   /// Property [depthStencilTexture]
   ///
   /// readonly depthStencilTexture: GPUTexture | null
-  external _i3.GPUTexture get depthStencilTexture;
+  external _i3.GPUTexture? get depthStencilTexture;
 
   /// Property [motionVectorTexture]
   ///
   /// readonly motionVectorTexture: GPUTexture | null
-  external _i3.GPUTexture get motionVectorTexture;
+  external _i3.GPUTexture? get motionVectorTexture;
 
   /// Method [getViewDescriptor]
   ///
@@ -35784,7 +35784,7 @@ extension type XrInputSource.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [gamepad]
   ///
   /// readonly gamepad: Gamepad | null
-  external _i4.Gamepad get gamepad;
+  external _i4.Gamepad? get gamepad;
 }
 
 /// Typedef [XRInputSource_]
@@ -35927,7 +35927,7 @@ extension type XrSessionContext.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [depthFormat]
   ///
   /// readonly depthFormat: GPUTextureFormat | null
-  external _i3.GPUTextureFormat get depthFormat;
+  external _i3.GPUTextureFormat? get depthFormat;
 
   /// Property [cameras]
   ///
@@ -35937,7 +35937,7 @@ extension type XrSessionContext.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [input]
   ///
   /// readonly input: XrInputManager | null
-  external XrInputManager get input;
+  external XrInputManager? get input;
 }
 
 /// Typedef [XrSessionMode]
@@ -36399,7 +36399,7 @@ extension type CreateMorphTargets$Targets$TypeLiteral.$(_i1.JSObject _)
   /// Property [normals]
   ///
   /// normals: Float32Array | null
-  external _i1.JSFloat32Array normals;
+  external _i1.JSFloat32Array? normals;
 }
 
 /// Interface [CreateNavigationPluginAsync$Options$TypeLiteral]
@@ -37656,7 +37656,7 @@ extension type MorphTargetData$Targets$TypeLiteral.$(_i1.JSObject _)
   /// Property [normals]
   ///
   /// normals: Float32Array | null
-  external _i1.JSFloat32Array normals;
+  external _i1.JSFloat32Array? normals;
 }
 
 /// Interface [NavcatMoveResult$TypeLiteral]

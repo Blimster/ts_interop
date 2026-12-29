@@ -1,15 +1,15 @@
 name: babylonjs_lite
 description: Dart bindings for the Babylon Lite library.
-version: 0.2.0
+version: 0.3.0
 repository: https://github.com/blimster/ts_interop
 
 environment:
   sdk: ^3.9.0
 
 dependencies:
-  es2023: ^0.3.0
+  es2023: ^0.4.0
   web: ^1.1.0
-  webxr: ^0.3.0
+  webxr: ^0.4.0
   webgpu_api: ^0.1.0
 
 dev_dependencies:
