@@ -41,7 +41,7 @@ extension type ClassDecoratorContext<Class extends _i1.JSFunction>.$(
   /// Property [name]
   ///
   /// readonly name: string | undefined
-  external _i1.JSString get name;
+  external _i1.JSString? get name;
 
   /// Method [addInitializer]
   ///
@@ -8546,7 +8546,7 @@ extension type Symbol.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [description]
   ///
   /// readonly description: string | undefined
-  external _i1.JSString get description;
+  external _i1.JSString? get description;
 
   /// Method [toString$]
   ///
