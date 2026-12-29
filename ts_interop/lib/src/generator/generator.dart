@@ -41,7 +41,7 @@ class Generator {
     stdout.writeln('Done');
 
     stdout.write('Transpiling... ');
-    final transpiler = Transpiler(typeEvaluator, dependencies);
+    final transpiler = Transpiler(typeEvaluator, config.namespaces, dependencies);
     final libraries = transpiler.transpile(sanitizedPackage);
     stdout.writeln('Done');
 

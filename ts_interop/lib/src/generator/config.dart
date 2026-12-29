@@ -24,6 +24,7 @@ class GeneratorDartConfig(final String? version, final int? pageWidth);
 class GeneratorConfig {
   final String inputFile;
   final String outputDir;
+  final Map<String, String> namespaces;
   final Dependencies dependencies;
   final List<SanitizerPhase> sanitizerPhases;
   final GeneratorDartConfig? dartConfig;
@@ -31,6 +32,7 @@ class GeneratorConfig {
   GeneratorConfig({
     required this.inputFile,
     required this.outputDir,
+    required this.namespaces,
     required this.dependencies,
     required this.sanitizerPhases,
     this.dartConfig,
@@ -44,10 +46,23 @@ Future<GeneratorConfig> fromYaml(String configFile, String inputFile, String out
   return GeneratorConfig(
     inputFile: inputFile,
     outputDir: outputDir,
+    namespaces: _parseNamespaces(yaml),
     dependencies: Dependencies(dependencies: await _parseDependencies(yaml, outputDir)),
     sanitizerPhases: _parseSanitizerPhases(yaml),
     dartConfig: _parseDartConfig(yaml),
   );
+}
+
+Map<String, String> _parseNamespaces(dynamic yaml) {
+  final result = <String, String>{};
+  if (yaml case {'namespaces': Map namespaces}) {
+    for (final entry in namespaces.entries) {
+      if (entry.key is String && entry.value is String) {
+        result[entry.key as String] = entry.value as String;
+      }
+    }
+  }
+  return result;
 }
 
 Future<List<Dependency>> _parseDependencies(dynamic yaml, String outputDir) async {

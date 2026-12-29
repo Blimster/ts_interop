@@ -135,10 +135,11 @@ extension on TypeReference {
 
 class Transpiler {
   final TypeEvaluator typeEvaluator;
+  final Map<String, String> namespaces;
   final Dependencies dependencies;
   final List<Library> libraries = [];
 
-  Transpiler(this.typeEvaluator, this.dependencies);
+  Transpiler(this.typeEvaluator, this.namespaces, this.dependencies);
 
   List<Library> transpile(TsPackage package) {
     dependencies.dependencies.insert(0, PackageDependency(package));
@@ -723,8 +724,12 @@ class Transpiler {
         .where((spec) => spec is! Library);
     final names = <String>{};
     final library = Library((builder) {
+      final name = package.name.split('/').last;
+      if (namespaces[name] case final namespace?) {
+        builder.annotations.addJsAnnotation(package, namespace, dependencies);
+      }
       builder.ignoreForFile.addAll(_ignoreDirectives);
-      builder.name = package.name.split('/').last;
+      builder.name = name;
       builder.body.addAll(
         declarations.where((spec) {
           final name = switch (spec) {
