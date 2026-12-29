@@ -1,3 +1,5 @@
+namespaces:
+  lite: lite
 dependencies:
   - static:
       package: ./type_fixes.dart

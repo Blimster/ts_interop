@@ -11,15 +11,7 @@
     </style>
     <script type="module">
       try {
-        const lite = await import('https://cdn.jsdelivr.net/npm/@babylonjs/lite@1.44.0/dist/index.js');
-        for (const name of [
-          'createEngine', 'createSceneContext', 'createBoxData', 'createMeshFromData',
-          'enableStandardVertexColors', 'createStandardMaterial', 'addToScene',
-          'createHemisphericLight', 'createDefaultCamera',
-          'onBeforeRender', 'resizeEngine', 'registerScene', 'startEngine'
-        ]) {
-          window[name] = lite[name];
-        }
+        window.lite = await import('https://cdn.jsdelivr.net/npm/@babylonjs/lite@1.44.0/dist/index.js');
         const script = document.createElement('script');
         script.src = 'main.dart.js';
         script.onerror = () => {

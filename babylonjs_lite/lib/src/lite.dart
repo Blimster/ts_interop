@@ -5,6 +5,7 @@
 // ignore_for_file: unintended_html_in_doc_comment, unnecessary_library_name
 // ignore_for_file: unused_element
 
+@_i1.JS('lite')
 library lite;
 
 import 'dart:js_interop' as _i1;
