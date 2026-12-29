@@ -1,13 +1,13 @@
 name: webxr
 description: Dart bindings for WebXR APIs.
-version: 0.3.0
+version: 0.4.0
 repository: https://github.com/your-username/webxr
 
 environment:
   sdk: ^3.4.0
 
 dependencies:
-  es2023: ^0.3.0
+  es2023: ^0.4.0
   web: ^1.1.0
 
 dev_dependencies:

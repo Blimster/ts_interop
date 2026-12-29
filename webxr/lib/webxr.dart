@@ -119,12 +119,12 @@ extension type XRSystem._(_i1.JSObject _) implements _i1.JSObject {
   /// Property [ondevicechange]
   ///
   /// ondevicechange: XRSystemDeviceChangeEventHandler | null
-  external XRSystemDeviceChangeEventHandler ondevicechange;
+  external XRSystemDeviceChangeEventHandler? ondevicechange;
 
   /// Property [onsessiongranted]
   ///
   /// onsessiongranted: XRSystemSessionGrantedEventHandler | null
-  external XRSystemSessionGrantedEventHandler onsessiongranted;
+  external XRSystemSessionGrantedEventHandler? onsessiongranted;
 
   /// Method [requestSession]
   ///
@@ -1468,7 +1468,7 @@ extension type XRJointPose._(_i1.JSObject _) implements _i1.JSObject {
   /// Property [radius]
   ///
   /// readonly radius: number | undefined
-  external _i1.JSNumber get radius;
+  external _i1.JSNumber? get radius;
 }
 
 /// Class [XRHand]
@@ -2450,7 +2450,7 @@ extension type GlobalEventHandlers.$(_i1.JSObject _) implements _i1.JSObject {
   /// Property [onbeforexrselect]
   ///
   /// onbeforexrselect: ((this: GlobalEventHandlers, ev: XRSessionEvent) => any) | null
-  external _i1.JSFunction onbeforexrselect;
+  external _i1.JSFunction? onbeforexrselect;
 }
 
 /// Interface [XRDOMOverlayInit]
